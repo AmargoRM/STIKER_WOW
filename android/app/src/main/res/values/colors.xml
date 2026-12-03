@@ -1,0 +1,8 @@
+<resources>
+    <color name="brand_primary">#00A884</color>
+    <color name="brand_primary_dark">#008069</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_dark">#111B21</color>
+    <color name="nav_bg_light">#F5F6F6</color>
+    <color name="nav_bg_dark">#182229</color>
+</resources>

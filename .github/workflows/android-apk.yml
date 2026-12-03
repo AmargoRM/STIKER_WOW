@@ -1,0 +1,46 @@
+name: Compilar APK Sticker WOW
+
+on:
+  push:
+    branches: [android-app, main]
+    paths: ['android/**', '.github/workflows/android-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar
+        env:
+          SOUNDSTICKER_KEYSTORE_PATH: ${{ github.workspace }}/android/stickerwow.keystore
+          SOUNDSTICKER_KEYSTORE_PASSWORD: stickerwow
+          SOUNDSTICKER_KEY_ALIAS: stickerwow
+          SOUNDSTICKER_KEY_PASSWORD: stickerwow
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/*.apk ../StickerWOW.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StickerWOW-apk
+          path: StickerWOW.apk
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Sticker WOW APK ${{ github.run_number }}
+          files: StickerWOW.apk
+          prerelease: true

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://i.ytimg.com https://yt3.ggpht.com https://lh3.googleusercontent.com; media-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Sticker WOW</title>
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <img src="./icon.png" class="brand-ico" alt="Sticker WOW" />
+      <div>
+        <h1>Sticker WOW</h1>
+        <div class="sub">Stickers con sonido para WhatsApp</div>
+      </div>
+    </div>
+    <button id="waStatusPill" class="wa-pill" type="button">🔗 Vincular WA</button>
+  </header>
+
+  <main id="sectionCreate" class="main">
+    <!-- Source Switcher -->
+    <div class="seg full source-seg" id="sourceTabs">
+      <button type="button" class="on" data-src="youtube">▶ YT / Reels</button>
+      <button type="button" data-src="device">📁 Mi teléfono</button>
+      <button type="button" data-src="sounds">🔊 Sonidos</button>
+    </div>
+
+    <!-- Step 1: Choose Source -->
+    <section class="card" id="secSource">
+      <!-- YouTube & Instagram Reels View -->
+      <div id="viewYoutube">
+        <div class="search-row">
+          <div class="search-wrap">
+            <input id="ytInput" type="search" class="search-in" autocomplete="off" placeholder="Buscá en YouTube o pegá un enlace…" />
+            <div id="acMenu" class="ac-menu hidden"></div>
+          </div>
+          <button id="ytPasteBtn" class="sec compact" type="button" title="Pegar del portapapeles">Pegar</button>
+          <button id="ytSearchBtn" class="act" type="button">Buscar</button>
+          <button id="ytCancelBtn" class="sec hidden" type="button">Cancelar</button>
+        </div>
+
+        <div id="pastePreviewBox" class="paste-preview hidden">
+          <div class="paste-preview-top">
+            <span id="pastePreviewBadge" class="paste-badge"></span>
+            <span class="muted">Vista del portapapeles</span>
+            <span class="grow"></span>
+            <button id="pasteCancelBtn" class="sec compact" type="button">Cancelar</button>
+            <button id="pasteConfirmBtn" class="act compact" type="button">Pegar</button>
+          </div>
+          <div id="pastePreviewText" class="paste-preview-text"></div>
+        </div>
+
+        <div class="chips" id="ytFilters">
+          <button type="button" class="chip on" data-filter="all">Todo</button>
+          <button type="button" class="chip" data-filter="videos">Videos</button>
+          <button type="button" class="chip" data-filter="short">&lt; 4 min</button>
+          <button type="button" class="chip" data-filter="shorts">Shorts</button>
+        </div>
+
+        <div class="chips" id="ytStarters">
+          <span class="muted">Populares:</span>
+          <button type="button" class="chip subtle" data-q="cat meme">cat meme</button>
+          <button type="button" class="chip subtle" data-q="huh cat">huh cat</button>
+          <button type="button" class="chip subtle" data-q="vine boom">vine boom</button>
+          <button type="button" class="chip subtle" data-q="memes costa rica">memes CR</button>
+          <button type="button" class="chip subtle" data-q="anime meme">anime meme</button>
+        </div>
+
+        <!-- Quick Jump to Device Picker right on home screen -->
+        <button id="quickDeviceBtn" class="quick-device-card" type="button">
+          <span class="qd-ico">📁</span>
+          <span class="qd-text">
+            <strong>Elegir video o imagen del teléfono</strong>
+            <span class="muted">Cualquier video descargado, grabación de pantalla, GIF o foto</span>
+          </span>
+          <span class="qd-arrow">›</span>
+        </button>
+
+        <div id="ytStatus" class="status">Buscá en YouTube, pegá un enlace de YouTube o de un Reel, o compartilo directo desde YouTube o Instagram.</div>
+        <div id="ytBar" class="bar hidden"><div id="ytBarIn"></div></div>
+
+        <div id="ytCollapsed" class="collapsed-bar hidden">
+          <span id="ytCollapsedTitle" class="collapsed-title"></span>
+          <button id="ytToggleResults" class="sec compact" type="button">Resultados ▾</button>
+        </div>
+
+        <div id="ytResultsWrap" class="results-wrap hidden">
+          <div id="ytGrid" class="yt-grid"></div>
+          <div id="ytMoreWrap" class="center-row hidden">
+            <button id="ytMoreBtn" class="sec" type="button">Cargar más videos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- From Device View -->
+      <div id="viewDevice" class="hidden">
+        <button id="pickVideoBtn" class="device-hero-btn" type="button">
+          <span class="dh-ico">🎬</span>
+          <span class="dh-title">Elegir video del teléfono</span>
+          <span class="dh-sub">Descargas, galería, videos de WhatsApp, grabaciones</span>
+        </button>
+        <div class="device-sub-grid">
+          <button id="pickVisualBtn" class="device-tile" type="button">
+            <span class="dt-ico">🖼</span>
+            <strong>Imagen / GIF</strong>
+            <span class="muted">Sticker desde foto o GIF</span>
+          </button>
+          <button id="pickAudioBtn" class="device-tile" type="button">
+            <span class="dt-ico">🎵</span>
+            <strong>Audio / MP3</strong>
+            <span class="muted">Sonido opcional</span>
+          </button>
+        </div>
+        <div id="galStatus" class="status">Elegí un video, imagen o GIF de tu teléfono. No hace falta vincular nada.</div>
+      </div>
+
+      <!-- Meme Sounds View -->
+      <div id="viewSounds" class="hidden">
+        <div class="search-row">
+          <input id="miInput" type="search" class="search-in" placeholder="Buscar sonidos (vacío = populares)…" />
+          <button id="miSearchBtn" class="act" type="button">Buscar</button>
+        </div>
+        <div id="miStatus" class="status">Escuchá sonidos de MyInstants y agregá uno a tu sticker.</div>
+        <div id="miList" class="sound-list"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Trim Clip -->
+    <section class="card hidden" id="secTrim">
+      <div class="sec-hdr">
+        <span class="step-n">2</span>
+        <h2>Recortar</h2>
+        <span id="clipDurBadge" class="dur-badge">0.00 s</span>
+        <button id="clearClipBtn" class="sec compact" type="button" title="Quitar clip">✕ Quitar</button>
+      </div>
+      <div id="mediaInfo" class="muted num media-info-line"></div>
+
+      <div class="stage-wrap">
+        <video id="vidPlayer" playsinline preload="auto" class="hidden"></video>
+        <img id="imgPreview" class="still-preview hidden" alt="Imagen elegida" />
+      </div>
+
+      <div id="videoTrimWrap" class="hidden">
+        <div id="vTrack" class="track">
+          <div id="vSel" class="sel"></div>
+          <div id="vPh" class="ph"></div>
+          <div id="vHS" class="handle" aria-label="Inicio"></div>
+          <div id="vHE" class="handle" aria-label="Fin"></div>
+        </div>
+        <div class="times"><span id="vT0">0.00 s</span><span id="vCur">0.00 s</span><span id="vT1">0.00 s</span></div>
+        <div class="row trim-controls">
+          <button id="vPlayClip" class="act compact" type="button">▶ Reproducir clip</button>
+          <button id="vSetStart" class="sec compact" type="button">[ Inicio</button>
+          <button id="vSetEnd" class="sec compact" type="button">Fin ]</button>
+        </div>
+        <div class="chips snap-row">
+          <span class="muted">Duración rápida (máx. 10 s):</span>
+          <button class="chip subtle snap-btn" data-sec="3" type="button">3s</button>
+          <button class="chip subtle snap-btn" data-sec="5" type="button">5s</button>
+          <button class="chip subtle snap-btn" data-sec="8" type="button">8s</button>
+          <button class="chip subtle snap-btn" data-sec="10" type="button">10s</button>
+        </div>
+      </div>
+
+      <div id="sepAudioWrap" class="hidden sep-audio-box">
+        <div class="row">
+          <strong style="font-size:13px">🔊 Sonido agregado</strong>
+          <span id="sepAudioInfo" class="muted grow ellipsis"></span>
+          <button id="changeSoundBtn" class="sec compact" type="button">Cambiar</button>
+        </div>
+        <div id="aTrack" class="track audio">
+          <canvas id="aWave"></canvas>
+          <div id="aSel" class="sel"></div>
+          <div id="aPh" class="ph"></div>
+          <div id="aHS" class="handle"></div>
+          <div id="aHE" class="handle"></div>
+        </div>
+        <div class="times"><span id="aT0">0.00 s</span><span id="aDur">0.00 s</span><span id="aT1">0.00 s</span></div>
+        <div class="row">
+          <button id="aPlayClip" class="sec compact" type="button">▶ Oír sonido</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Framing & Manual Crop -->
+    <section class="card hidden" id="secFormat">
+      <div class="sec-hdr">
+        <span class="step-n">3</span>
+        <h2>Encuadre</h2>
+      </div>
+      <div class="seg full" id="frameSeg">
+        <button type="button" class="on" data-mode="ajustar">Ajustar</button>
+        <button type="button" data-mode="recortar">Llenar cuadro</button>
+        <button type="button" data-mode="manual">✂ Recorte manual</button>
+      </div>
+
+      <div id="cropPanel" class="crop-panel hidden">
+        <div class="crop-stage-outer">
+          <div id="cropStage" class="crop-stage">
+            <canvas id="cropFrame"></canvas>
+            <div id="cropBox" class="crop-box">
+              <div class="crop-grid-v"></div>
+              <div class="crop-grid-h"></div>
+              <div class="crop-h nw" data-h="nw"></div>
+              <div class="crop-h ne" data-h="ne"></div>
+              <div class="crop-h sw" data-h="sw"></div>
+              <div class="crop-h se" data-h="se"></div>
+            </div>
+          </div>
+        </div>
+        <div class="crop-meta-row">
+          <canvas id="cropPreview" class="crop-preview" width="92" height="92"></canvas>
+          <div class="grow">
+            <div id="cropDim" class="muted num" style="margin-bottom:6px">Arrastrá el cuadro · esquinas para cambiar tamaño</div>
+            <label class="chk"><input id="cropLock" type="checkbox" checked /> <span>Mantener cuadrado 1:1</span></label>
+            <div class="row" style="margin-top:6px">
+              <button id="cropCenter" class="sec compact" type="button">Centrar</button>
+              <button id="cropReset" class="sec compact" type="button">Reiniciar</button>
+              <button id="cropGrab" class="sec compact" type="button">↻ Cuadro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Render & Export (100% Zero Login) -->
+    <section class="card hidden" id="secCreate">
+      <div class="sec-hdr">
+        <span class="step-n">4</span>
+        <h2>Crear y compartir</h2>
+      </div>
+
+      <details class="pack-details">
+        <summary>Nombre del paquete y autor (opcional)</summary>
+        <div class="meta-grid">
+          <input id="packIn" type="text" class="text-in" maxlength="128" placeholder="Sticker WOW" />
+          <input id="authorIn" type="text" class="text-in" maxlength="128" placeholder="Garúa" />
+        </div>
+      </details>
+
+      <div class="row">
+        <button id="createBtn" class="act big-cta grow" type="button">⚡ Crear sticker</button>
+        <button id="cancelCreateBtn" class="sec hidden" type="button">Cancelar</button>
+      </div>
+      <div id="createBar" class="bar hidden"><div id="createBarIn"></div></div>
+      <div id="createStatus" class="status"></div>
+
+      <!-- Result & Instant Zero-Login Actions -->
+      <div id="resultBox" class="result-box hidden">
+        <div class="result-top">
+          <div class="sticker-preview-wrap" id="resPreviewTap" title="Tocá para ver">
+            <img id="resImg" class="sticker-thumb" alt="Vista del sticker" />
+            <span id="resSoundBadge" class="play-badge">🔊</span>
+          </div>
+          <div class="grow">
+            <div class="res-ready-title">¡Guardado en Mis stickers!</div>
+            <div id="resInfo" class="muted num" style="margin:3px 0 8px"></div>
+            <button id="previewTogetherBtn" class="sec compact" type="button">▶ Ver otra vez</button>
+          </div>
+        </div>
+
+        <!-- Zero-Login Quick Exports -->
+        <div class="share-primary-grid" style="margin-top:12px">
+          <button id="addToWaBtn" class="sec grow" type="button">➕ A WhatsApp (sin sonido)</button>
+          <button id="shareWebpBtn" class="sec grow" type="button">📤 Compartir .webp</button>
+        </div>
+        <div id="videoExportRow" class="share-primary-grid" style="margin-top:8px">
+          <button id="shareClipBtn" class="sec grow" type="button">🎬 Compartir con sonido (video)</button>
+          <button id="saveGalleryBtn" class="sec grow" type="button">💾 Guardar en galería</button>
+        </div>
+        <div class="muted" style="margin-top:8px;font-size:12px">Sin vincular: «Compartir con sonido» manda un video corto con sonido. En WhatsApp beta podés convertirlo en sticker con sonido desde 😊 → Stickers → Crear.</div>
+        <!-- Primary CTA: Real Tap-to-Play Audio Sticker via Native Kotlin Socket -->
+        <button id="sendAudioWaBtn" class="act big-cta full-btn" style="margin-top:14px" type="button">🔗 Envío directo (opcional, con riesgo)</button>
+
+        <div id="waTargetRow" class="row hidden" style="margin-top:8px">
+          <input id="waTargetIn" type="tel" class="text-in grow" placeholder="U otro número con código (ej. 50688887777)" />
+          <button id="sendAudioTargetBtn" class="sec compact" type="button">Enviar</button>
+        </div>
+        <div id="waTargetChips" class="chips hidden"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Stickers Library -->
+  <main id="sectionLibrary" class="main hidden">
+    <section class="card">
+      <div class="sec-hdr">
+        <h2>Mis stickers</h2>
+        <span class="grow"></span>
+        <button id="libAddWaBtn" class="sec compact" type="button">➕ A WhatsApp</button>
+      </div>
+      <div id="libTargetRow" class="row hidden" style="margin-bottom:8px">
+        <span class="muted">Enviar a:</span>
+        <select id="libTargetSel" class="lib-target-select grow" aria-label="Destino">
+          <option value="self">Yo (mi chat)</option>
+        </select>
+      </div>
+      <div id="libStatus" class="status">Aquí quedan todos tus stickers. Tocá uno para oírlo.</div>
+      <div id="libGrid" class="lib-grid"></div>
+    </section>
+  </main>
+
+  <!-- Native Pure-Kotlin WhatsApp 8-Digit Pairing Sheet (ZERO WebView!) -->
+  <div id="waModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="sec-hdr" style="margin-bottom:6px">
+        <h2>🔗 Envío directo a WhatsApp</h2>
+        <span class="grow"></span>
+        <button id="waModalClose" class="sec compact" type="button">✕</button>
+      </div>
+      <div id="waModalUnlinked">
+        <div class="risk-box">
+          <strong>⚠️ Leé esto antes de vincular</strong>
+          <p>No hace falta vincular nada para crear stickers y compartirlos. Este paso es solo para el <strong>envío directo</strong> del sticker con sonido unido.</p>
+          <p>Al vincular, esta app se conecta a tu WhatsApp como un dispositivo extra, pero <strong>no es un programa oficial</strong> de WhatsApp. WhatsApp prohíbe esos programas y <strong>podría suspender tu cuenta</strong>, a veces para siempre. Si eso pasa, no se puede deshacer desde aquí.</p>
+          <p>Para quitar el riesgo: WhatsApp → ⋮ → Dispositivos vinculados → cerrar la sesión de esta app, o el botón «Desvincular» de aquí.</p>
+          <label class="chk"><input id="waRiskOk" type="checkbox" /> <span>Entiendo el riesgo y quiero vincular de todos modos</span></label>
+        </div>
+        <div class="phone-row">
+          <select id="waCountryCode" class="country-select" aria-label="Código de país">
+            <option value="506" selected>🇨🇷 +506 (Costa Rica)</option>
+            <option value="505">🇳🇮 +505 (Nicaragua)</option>
+            <option value="507">🇵🇦 +507 (Panamá)</option>
+            <option value="503">🇸🇻 +503 (El Salvador)</option>
+            <option value="502">🇬🇹 +502 (Guatemala)</option>
+            <option value="504">🇭🇳 +504 (Honduras)</option>
+            <option value="91">🇮🇳 +91 (India)</option>
+            <option value="1">🇺🇸 +1 (US / Canada)</option>
+            <option value="44">🇬🇧 +44 (UK)</option>
+            <option value="971">🇦🇪 +971 (UAE)</option>
+            <option value="966">🇸🇦 +966 (Saudi Arabia)</option>
+            <option value="92">🇵🇰 +92 (Pakistan)</option>
+            <option value="880">🇧🇩 +880 (Bangladesh)</option>
+            <option value="977">🇳🇵 +977 (Nepal)</option>
+            <option value="94">🇱🇰 +94 (Sri Lanka)</option>
+            <option value="62">🇮🇩 +62 (Indonesia)</option>
+            <option value="60">🇲🇾 +60 (Malaysia)</option>
+            <option value="65">🇸🇬 +65 (Singapore)</option>
+            <option value="63">🇵🇭 +63 (Philippines)</option>
+            <option value="61">🇦🇺 +61 (Australia)</option>
+            <option value="49">🇩🇪 +49 (Germany)</option>
+            <option value="33">🇫🇷 +33 (France)</option>
+            <option value="34">🇪🇸 +34 (Spain)</option>
+            <option value="39">🇮🇹 +39 (Italy)</option>
+            <option value="31">🇳🇱 +31 (Netherlands)</option>
+            <option value="48">🇵🇱 +48 (Poland)</option>
+            <option value="351">🇵🇹 +351 (Portugal)</option>
+            <option value="353">🇮🇪 +353 (Ireland)</option>
+            <option value="55">🇧🇷 +55 (Brazil)</option>
+            <option value="52">🇲🇽 +52 (Mexico)</option>
+            <option value="54">🇦🇷 +54 (Argentina)</option>
+            <option value="57">🇨🇴 +57 (Colombia)</option>
+            <option value="234">🇳🇬 +234 (Nigeria)</option>
+            <option value="27">🇿🇦 +27 (South Africa)</option>
+            <option value="254">🇰🇪 +254 (Kenya)</option>
+            <option value="20">🇪🇬 +20 (Egypt)</option>
+            <option value="90">🇹🇷 +90 (Turkey)</option>
+            <option value="81">🇯🇵 +81 (Japan)</option>
+            <option value="82">🇰🇷 +82 (South Korea)</option>
+            <option value="66">🇹🇭 +66 (Thailand)</option>
+            <option value="84">🇻🇳 +84 (Vietnam)</option>
+            <option value="974">🇶🇦 +974 (Qatar)</option>
+            <option value="965">🇰🇼 +965 (Kuwait)</option>
+            <option value="968">🇴🇲 +968 (Oman)</option>
+            <option value="973">🇧🇭 +973 (Bahrain)</option>
+            <option value="64">🇳🇿 +64 (New Zealand)</option>
+            <option value="7">🇷🇺 +7 (Russia / KZ)</option>
+            <option value="">🌐 Otro (escribí el código completo)</option>
+          </select>
+          <input id="waPhoneIn" type="tel" inputmode="numeric" class="text-in grow" placeholder="Número (ej. 88887777)" />
+        </div>
+        <button id="waGetCodeBtn" class="act big-cta full-btn" style="margin-top:8px" type="button">Obtener código de 8 caracteres</button>
+        <div id="waCodeBox" class="code-box hidden">
+          <div class="muted">Escribí este código en WhatsApp:</div>
+          <div id="waCodeText" class="pair-code num">---- ----</div>
+          <div class="row" style="justify-content:center;margin-top:8px">
+            <button id="waCopyCodeBtn" class="sec compact" type="button">📋 Copiar código</button>
+            <button id="waOpenAppBtn" class="act compact" type="button">Abrir WhatsApp →</button>
+          </div>
+          <div class="muted" style="margin-top:8px;font-size:11.5px">
+            WhatsApp → ⋮ → <strong>Dispositivos vinculados</strong> → <strong>Vincular un dispositivo</strong> → <strong>Vincular con número de teléfono</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="waModalConnected" class="hidden">
+        <div class="connected-banner">
+          <span class="dot-ok">●</span>
+          <div>
+            <strong id="waConnPhone">Vinculado</strong>
+            <div class="muted">Listo para enviar stickers con sonido 🔊.</div>
+          </div>
+        </div>
+        <button id="waUnlinkBtn" class="sec full-btn" style="margin-top:12px;color:var(--err)" type="button">Desvincular</button>
+      </div>
+
+      <div id="waModalStatus" class="status"></div>
+    </div>
+  </div>
+
+  <audio id="auxAudio" preload="auto"></audio>
+  <script src="./convert.js"></script>
+  <script src="./studio-ux.js"></script>
+  <script src="./studio.js"></script>
+</body>
+</html>
